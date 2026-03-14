@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рабочий лист: Древний Египет</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0e1 0%, #e8d9c5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .worksheet {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            position: relative;
+            border: 10px solid #d4a76a;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #8b4513;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .info-box {
+            background: linear-gradient(to right, #f8e9d2, #e8d9c5);
+            border: 2px solid #d4a76a;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .info-box label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .info-box input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .task {
+            background: #fff9f0;
+            border: 2px solid #d4a76a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .task-number {
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            background: #8b4513;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"] {
+            position: absolute;
+            left: 5px;
+            top: 3px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .options input[type="checkbox"] {
+            position: absolute;
+            left: 5px;
+            top: 3px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .match-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .match-table th, .match-table td {
+            border: 1px solid #d4a76a;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .match-table th {
+            background: #8b4513;
+            color: white;
+            font-weight: bold;
+        }
+
+        .match-table tr:nth-child(even) {
+            background: #f8e9d2;
+        }
+
+        .match-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .fill-blanks {
+            background: #f8e9d2;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .fill-blanks input {
+            width: 120px;
+            padding: 5px;
+            border: 1px solid #8b4513;
+            border-radius: 3px;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .word-bank {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8d9c5;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .word-bank strong {
+            color: #8b4513;
+        }
+
+        .word-bank span {
+            display: inline-block;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 3px;
+            border: 1px solid #d4a76a;
+            font-weight: bold;
+        }
+
+        .check-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 15px;
+            background: linear-gradient(to bottom, #8b4513, #6b3606);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover {
+            background: linear-gradient(to bottom, #a0522d, #8b4513);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.5);
+        }
+
+        .check-btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(to right, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            border: 2px solid #4caf50;
+            text-align: center;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin: 10px 0;
+        }
+
+        .grade {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .grade-5 { color: #1b5e20; }
+        .grade-4 { color: #558b2f; }
+        .grade-3 { color: #ff8f00; }
+        .grade-2 { color: #c62828; }
+
+        .correct {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .egypt-icon {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 100px;
+            z-index: 0;
+        }
+
+        .icon-1 { top: 20px; right: 30px; transform: rotate(15deg); }
+        .icon-2 { bottom: 20px; left: 30px; transform: rotate(-10deg); }
+
+        @media (max-width: 768px) {
+            .worksheet {
+                padding: 20px;
+                border-width: 5px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .task {
+                padding: 15px;
+            }
+
+            .check-btn {
+                width: 150px;
+                padding: 12px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="worksheet">
+        <div class="egypt-icon icon-1">𓋹</div>
+        <div class="egypt-icon icon-2">𓂀</div>
+
+        <div class="header">
+            <h1>📜 Рабочий лист: Древний Египет</h1>
+            <p><em>Имя: _________________________  Класс: ______  Дата: ___________</em></p>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Инструкция:</strong> Выполни все задания. После завершения нажми кнопку "Проверить" для получения результата.</p>
+        </div>
+
+        <!-- Задание 1 -->
+        <div class="task">
+            <div class="task-number">1</div>
+            <div class="task-title">🏺 Выбери правильный ответ</div>
+            <div class="question">Какую реку египтяне называли «даром богов»?</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> А) Тигр</label>
+                <label><input type="radio" name="q1" value="b"> Б) Евфрат</label>
+                <label><input type="radio" name="q1" value="c"> В) Нил</label>
+                <label><input type="radio" name="q1" value="d"> Г) Иордан</label>
+            </div>
+        </div>
+
+        <!-- Задание 2 -->
+        <div class="task">
+            <div class="task-number">2</div>
+            <div class="task-title">👑 Выбери правильный ответ</div>
+            <div class="question">Верховный правитель Древнего Египта назывался:</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> А) Император</label>
+                <label><input type="radio" name="q2" value="b"> Б) Султан</label>
+                <label><input type="radio" name="q2" value="c"> В) Фараон</label>
+                <label><input type="radio" name="q2" value="d"> Г) Царь</label>
+            </div>
+        </div>
+
+        <!-- Задание 3 -->
+        <div class="task">
+            <div class="task-number">3</div>
+            <div class="task-title">📖 Выбери правильный ответ</div>
+            <div class="question">Как называлась египетская письменность, состоящая из рисунков-знаков?</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> А) Клинопись</label>
+                <label><input type="radio" name="q3" value="b"> Б) Алфавит</label>
+                <label><input type="radio" name="q3" value="c"> В) Иероглифы</label>
+                <label><input type="radio" name="q3" value="d"> Г) Руны</label>
+            </div>
+        </div>
+
+        <!-- Задание 4 -->
+        <div class="task">
+            <div class="task-number">4</div>
+            <div class="task-title">🔗 Установи соответствие</div>
+            <div class="question">Соедини бога с его описанием:</div>
+            
+            <table class="match-table">
+                <tr>
+                    <th>Бог</th>
+                    <th>Описание</th>
+                    <th>Ответ</th>
+                </tr>
+                <tr>
+                    <td>1. Ра</td>
+                    <td>А) Бог мёртвых с головой шакала</td>
+                    <td><input type="text" class="match-input" id="m1" maxlength="1"></td>
+                </tr>
+                <tr>
+                    <td>2. Осирис</td>
+                    <td>Б) Бог Солнца</td>
+                    <td><input type="text" class="match-input" id="m2" maxlength="1"></td>
+                </tr>
+                <tr>
+                    <td>3. Анубис</td>
+                    <td>В) Бог подземного мира и воскресения</td>
+                    <td><input type="text" class="match-input" id="m3" maxlength="1"></td>
+                </tr>
+                <tr>
+                    <td>4. Тот</td>
+                    <td>Г) Бог мудрости и письма с головой ибиса</td>
+                    <td><input type="text" class="match-input" id="m4" maxlength="1"></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Задание 5 -->
+        <div class="task">
+            <div class="task-number">5</div>
+            <div class="task-title">✍️ Вставь пропущенные слова</div>
+            <div class="question">Впиши подходящие слова из списка в текст:</div>
+            
+            <div class="word-bank">
+                <strong>Слова для вставки:</strong> 
+                <span>Нил</span>
+                <span>пирамиды</span>
+                <span>саркофаг</span>
+                <span>папирус</span>
+                <span>мумия</span>
+            </div>
+            
+            <div class="fill-blanks">
+                Древние египтяне жили в долине реки <input type="text" id="w1" maxlength="10">. После смерти фараонов их тела превращали в <input type="text" id="w2" maxlength="10">, чтобы душа могла жить вечно. Хоронили правителей в каменных гробницах — <input type="text" id="w3" maxlength="10">. Для записи текстов использовали материал, сделанный из тростника — <input type="text" id="w4" maxlength="10">.
+            </div>
+        </div>
+
+        <!-- Задание 6 -->
+        <div class="task">
+            <div class="task-number">6</div>
+            <div class="task-title">🏗️ Выбери правильный ответ</div>
+            <div class="question">Для чего строились пирамиды в Древнем Египте?</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> А) Как храмы для жертвоприношений</label>
+                <label><input type="radio" name="q6" value="b"> Б) Как гробницы для фараонов</label>
+                <label><input type="radio" name="q6" value="c"> В) Как крепости для защиты от врагов</label>
+                <label><input type="radio" name="q6" value="d"> Г) Как дворцы для жизни фараонов</label>
+            </div>
+        </div>
+
+        <!-- Задание 7 -->
+        <div class="task">
+            <div class="task-number">7</div>
+            <div class="task-title">⚖️ Выбери правильный ответ</div>
+            <div class="question">Что, согласно верованиям египтян, взвешивали на суде Осириса после смерти?</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> А) Золото умершего</label>
+                <label><input type="radio" name="q7" value="b"> Б) Сердце человека</label>
+                <label><input type="radio" name="q7" value="c"> В) Душу в виде пёрышка</label>
+                <label><input type="radio" name="q7" value="d"> Г) Книгу мёртвых</label>
+            </div>
+        </div>
+
+        <button class="check-btn" onclick="checkAnswers()">Проверить</button>
+
+        <div class="result" id="result">
+            <h3>📊 Результаты проверки</h3>
+            <div class="score" id="score">0/7</div>
+            <div class="grade" id="grade">-</div>
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            const feedback = [];
+            
+            // Задание 1
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            if (q1 && q1.value === 'c') {
+                score++;
+                feedback.push('✅ Задание 1: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 1: <span class="incorrect">Неверно.</span> Правильный ответ: В) Нил');
+            }
+            
+            // Задание 2
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            if (q2 && q2.value === 'c') {
+                score++;
+                feedback.push('✅ Задание 2: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 2: <span class="incorrect">Неверно.</span> Правильный ответ: В) Фараон');
+            }
+            
+            // Задание 3
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            if (q3 && q3.value === 'c') {
+                score++;
+                feedback.push('✅ Задание 3: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 3: <span class="incorrect">Неверно.</span> Правильный ответ: В) Иероглифы');
+            }
+            
+            // Задание 4 - соответствие
+            const m1 = document.getElementById('m1').value.trim().toUpperCase();
+            const m2 = document.getElementById('m2').value.trim().toUpperCase();
+            const m3 = document.getElementById('m3').value.trim().toUpperCase();
+            const m4 = document.getElementById('m4').value.trim().toUpperCase();
+            
+            if (m1 === 'Б' && m2 === 'В' && m3 === 'А' && m4 === 'Г') {
+                score++;
+                feedback.push('✅ Задание 4: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 4: <span class="incorrect">Неверно.</span> Правильный ответ: 1 — Б, 2 — В, 3 — А, 4 — Г');
+            }
+            
+            // Задание 5 - вставление слов
+            const w1 = document.getElementById('w1').value.trim().toLowerCase();
+            const w2 = document.getElementById('w2').value.trim().toLowerCase();
+            const w3 = document.getElementById('w3').value.trim().toLowerCase();
+            const w4 = document.getElementById('w4').value.trim().toLowerCase();
+            
+            let wordScore = 0;
+            if (w1 === 'нил') wordScore++;
+            if (w2 === 'мумия') wordScore++;
+            if (w3 === 'пирамиды') wordScore++;
+            if (w4 === 'папирус') wordScore++;
+            
+            if (wordScore === 4) {
+                score++;
+                feedback.push('✅ Задание 5: <span class="correct">Верно!</span>');
+            } else if (wordScore > 0) {
+                feedback.push(`⚠️ Задание 5: <span class="incorrect">Частично верно (${wordScore}/4).</span> Правильные ответы: Нил, мумия, пирамиды, папирус`);
+            } else {
+                feedback.push('❌ Задание 5: <span class="incorrect">Неверно.</span> Правильные ответы: Нил, мумия, пирамиды, папирус');
+            }
+            
+            // Задание 6
+            const q6 = document.querySelector('input[name="q6"]:checked');
+            if (q6 && q6.value === 'b') {
+                score++;
+                feedback.push('✅ Задание 6: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 6: <span class="incorrect">Неверно.</span> Правильный ответ: Б) Как гробницы для фараонов');
+            }
+            
+            // Задание 7
+            const q7 = document.querySelector('input[name="q7"]:checked');
+            if (q7 && q7.value === 'b') {
+                score++;
+                feedback.push('✅ Задание 7: <span class="correct">Верно!</span>');
+            } else {
+                feedback.push('❌ Задание 7: <span class="incorrect">Неверно.</span> Правильный ответ: Б) Сердце человека');
+            }
+            
+            // Отображение результата
+            document.getElementById('score').textContent = `${score}/7`;
+            
+            // Оценка
+            let grade = '2';
+            let gradeClass = 'grade-2';
+            
+            if (score === 7) {
+                grade = '5';
+                gradeClass = 'grade-5';
+            } else if (score === 6) {
+                grade = '4';
+                gradeClass = 'grade-4';
+            } else if (score >= 4) {
+                grade = '3';
+                gradeClass = 'grade-3';
+            }
+            
+            const gradeElement = document.getElementById('grade');
+            gradeElement.textContent = `Оценка: ${grade}`;
+            gradeElement.className = 'grade ' + gradeClass;
+            
+            // Обратная связь
+            document.getElementById('feedback').innerHTML = feedback.join('<br>');
+            
+            // Показать результат
+            document.getElementById('result').classList.add('show');
+            
+            // Прокрутка к результату
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
